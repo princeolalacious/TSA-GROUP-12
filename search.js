@@ -15,6 +15,18 @@ const url = "https://anurella.github.io/json/planet.json";
 
 const earthCardHTML = card.innerHTML;
 
+const nasaPlanetFacts = {
+  Mercury: { mass: "0.330 ×10^24 kg", diameter: "4879" },
+  Venus: { mass: "4.87 ×10^24 kg", diameter: "12104" },
+  Earth: { mass: "5.97 ×10^24 kg", diameter: "12756" },
+  Mars: { mass: "0.642 ×10^24 kg", diameter: "6792" },
+  Jupiter: { mass: "1898 ×10^24 kg", diameter: "142984" },
+  Saturn: { mass: "568 ×10^24 kg", diameter: "120536" },
+  Uranus: { mass: "86.8 ×10^24 kg", diameter: "51118" },
+  Neptune: { mass: "102 ×10^24 kg", diameter: "49528" },
+  Pluto: { mass: "0.0130 ×10^24 kg", diameter: "2376" },
+};
+
 export let planets = [];
 export async function getPlanets() {
   try {
@@ -29,6 +41,8 @@ getPlanets();
 
 //  SHOW A PLANET IN THE CARD
 export function showPlanet(planet) {
+  const nasaFacts = nasaPlanetFacts[planet.name];
+
   card.innerHTML = `
     <div class="earth-card-top">
       <div class="earth-image">
@@ -47,7 +61,7 @@ export function showPlanet(planet) {
           </div>
           <div class="stat-box">
             <span>Mass</span>
-            <strong>${planet.mass}</strong>
+            <strong>${nasaFacts ? nasaFacts.mass : planet.mass}</strong>
           </div>
           <div class="stat-box">
             <span>Period</span>
@@ -68,7 +82,7 @@ export function showPlanet(planet) {
           </div>
           <div class="details">
             <span class="icon"><i class="fa-solid fa-circle"></i></span>
-            <span>${planet.diameter}</span>
+            <span>${nasaFacts ? nasaFacts.diameter : planet.diameter}</span>
           </div>
           <div class="details">
             <span class="icon"><i class="fa-solid fa-sun"></i></span>
